@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": 1,
+    "empresa": "SENAI SC",
+    "cargo": "Desenvolvedor Front-End Júnior",
+    "requisitos": ["HTML", "CSS", "Lógica de Programação", "JavaScript", "API REST", "GitHub"],
+    "experienciaMinimaMeses": 0,
+    "salario": 2500,
+    "modalidade": "Presencial",
+    "senioridade": "Júnior"
+  },
+
+  {
+    "id": 2,
+    "empresa": "Soluções Web Ltda",
+    "cargo": "Desenvolvedor Front-End Júnior",
+    "requisitos": ["HTML", "CSS", "JavaScript", "GitHub", "Node.js", "API REST"],
+    "experienciaMinimaMeses": 6,
+    "salario": 3000,
+    "modalidade": "100% Remota",
+    "senioridade": "Júnior"
+  },
+
+  {
+    "id": 3,
+    "empresa": "Conecta Web Ltda",
+    "cargo": "Desenvolvedor Front-End Júnior",
+    "requisitos": ["JavaScript", "React", "TypeScript", "Tailwind", "Figma", "Testes"],
+    "experienciaMinimaMeses": 12,
+    "salario": 3500,
+    "modalidade": "Híbrida",
+    "senioridade": "Júnior"
+  },
+  
+  {
+    "id": 4,
+    "empresa": "Floripa Digital",
+    "cargo": "Estágio em Desenvolvimento Front-End",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git"],
+    "experienciaMinimaMeses": 0,
+    "salario": 1400,
+    "modalidade": "Presencial",
+    "senioridade": "Estágio"
+  }
+
+]
