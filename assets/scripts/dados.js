@@ -1,0 +1,1 @@
+// Dados: fetch e localStorage
