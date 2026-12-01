@@ -12,7 +12,29 @@ export class Vaga {
     this.modalidade = dados.modalidade;
     this.senioridade = dados.senioridade;
   }
+
+  // O método recebe as habilidades, compara com os requisitos da vaga e devolve um objeto com duas listas: encontradas e faltantes.
+
+  compararHabilidades(habilidades) {
+    const encontradas = [];
+    const faltantes = [];
+
+    this.requisitos.forEach(requisito => {
+      const achou = habilidades.find(habilidade => habilidade.toLowerCase() === requisito.toLowerCase());
+
+      if (achou) {
+        encontradas.push(requisito);
+      } else {
+        faltantes.push(requisito);
+      }
+    });
+
+    return { encontradas, faltantes };
+  }
 }
 
 const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front-End Júnior", requisitos: ["HTML", "CSS"], experienciaMinimaMeses: 0, salario: 2500, modalidade: "Presencial", senioridade: "Júnior" });
-console.log(teste);
+
+console.log(teste.compararHabilidades(["html", "Git"]));
+
+
