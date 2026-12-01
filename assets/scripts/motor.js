@@ -31,10 +31,15 @@ export class Vaga {
 
     return { encontradas, faltantes };
   }
+  
+  // O método recebe as habilidades, calcula a proporção de requisitos atendidos e devolve o percentual de compatibilidade.
+  
+  calcularPercentual(habilidades) {
+    const resultado = this.compararHabilidades(habilidades);
+    return (resultado.encontradas.length / this.requisitos.length) * 100;
+  }
 }
 
 const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front-End Júnior", requisitos: ["HTML", "CSS"], experienciaMinimaMeses: 0, salario: 2500, modalidade: "Presencial", senioridade: "Júnior" });
 
-console.log(teste.compararHabilidades(["html", "Git"]));
-
-
+console.log(teste.calcularPercentual(["html", "Git"]));
