@@ -1,1 +1,18 @@
 // Motor do SkillMatch: regras de compatibilidade
+
+// Representa o molde de uma vaga e guarda os dados dela.
+export class Vaga {
+  constructor(dados) {
+    this.id = dados.id;
+    this.empresa = dados.empresa;
+    this.cargo = dados.cargo;
+    this.requisitos = dados.requisitos;
+    this.experienciaMinimaMeses = dados.experienciaMinimaMeses;
+    this.salario = dados.salario;
+    this.modalidade = dados.modalidade;
+    this.senioridade = dados.senioridade;
+  }
+}
+
+const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front-End Júnior", requisitos: ["HTML", "CSS"], experienciaMinimaMeses: 0, salario: 2500, modalidade: "Presencial", senioridade: "Júnior" });
+console.log(teste);
