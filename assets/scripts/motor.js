@@ -38,8 +38,26 @@ export class Vaga {
     const resultado = this.compararHabilidades(habilidades);
     return (resultado.encontradas.length / this.requisitos.length) * 100;
   }
+
+  // O método recebe as habilidades do candidato, usa calcularPercentual para obter a nota e classifica a compatibilidade em Alta, Média ou Baixa.
+
+  classificar(habilidade) {
+    const percentual = this.calcularPercentual(habilidade);
+
+    if (percentual >= 80) {
+        return "Alta"
+    }
+    else if (percentual >= 50) {
+        return "Média"
+    }
+    else {
+        return "Baixa"
+    }
+  }
 }
 
 const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front-End Júnior", requisitos: ["HTML", "CSS"], experienciaMinimaMeses: 0, salario: 2500, modalidade: "Presencial", senioridade: "Júnior" });
 
-console.log(teste.calcularPercentual(["html", "Git"]));
+console.log(teste.classificar(["html", "css"]));
+console.log(teste.classificar(["html"]));
+console.log(teste.classificar([]));
