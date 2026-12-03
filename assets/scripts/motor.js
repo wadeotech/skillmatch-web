@@ -78,5 +78,25 @@ const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front
 
 const estagio = new VagaEstagio({ id: 4, empresa: "Floripa Digital", cargo: "Estágio", requisitos: ["HTML", "CSS", "JavaScript", "Git", "GitHub"], experienciaMinimaMeses: 0, salario: 1400, modalidade: "Presencial", senioridade: "Estágio", cargaHorariaSemanal: 30});
 
-console.log(estagio.rotuloCargo());
-console.log(estagio.classificar(["html", "css", "javascript"]));
+// Escolhe a vaga com maior compatibilidade. Em caso de empate, mantém a primeira.
+export function encontrarMelhorVaga(vagas, habilidades) {
+  return vagas.reduce((melhor, atual) => {
+    if (melhor === null) {
+      return atual;
+    }
+
+    const percentualAtual = atual.calcularPercentual(habilidades);
+    const percentualMelhor = melhor.calcularPercentual(habilidades);
+
+    if (percentualAtual > percentualMelhor) {
+      return atual;
+    }
+
+    return melhor;
+  }, null);
+}
+
+const melhorVaga = encontrarMelhorVaga(
+  [estagio, teste],
+  ["html", "css", "javascript"]
+);
