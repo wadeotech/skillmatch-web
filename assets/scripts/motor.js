@@ -39,17 +39,12 @@ export class Vaga {
     return (resultado.encontradas.length / this.requisitos.length) * 100;
   }
 
-  // Percentual mínimo para a compatibilidade ser considerada Alta.
-  limiteAlta() {
-    return 80;
-  }
-
   // O método recebe as habilidades do candidato, usa calcularPercentual para obter a nota e classifica a compatibilidade em Alta, Média ou Baixa.
 
   classificar(habilidade) {
     const percentual = this.calcularPercentual(habilidade);
 
-    if (percentual >= this.limiteAlta()) {
+    if (percentual >= 80) {
         return "Alta";
     }
     else if (percentual >= 50) {
@@ -59,19 +54,29 @@ export class Vaga {
         return "Baixa";
     }
   }
+
+  rotuloCargo() {
+    return this.cargo;
+  }
 }
 
-// Esta classe representa uma vaga de estágio. Ela herda de Vaga porque tem os mesmos dados, mas exige uma porcentagem menor de requisitos para dar compatibilidade Alta.
+// A vaga de estágio usa a mesma regra de compatibilidade de Vaga.
+// No card, ela também mostra a carga horária semanal.
 
 export class VagaEstagio extends Vaga {
-  limiteAlta() {
-    return 60;
+  constructor(dados) {
+    super(dados);
+    this.cargaHorariaSemanal = dados.cargaHorariaSemanal;
+  }
+
+  rotuloCargo() {
+    return `${super.rotuloCargo()} · ${this.cargaHorariaSemanal} h/semana`;
   }
 }
 
 const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front-End Júnior", requisitos: ["HTML", "CSS"], experienciaMinimaMeses: 0, salario: 2500, modalidade: "Presencial", senioridade: "Júnior" });
 
-const estagio = new VagaEstagio({ id: 4, empresa: "Floripa Digital", cargo: "Estágio", requisitos: ["HTML", "CSS", "JavaScript", "Git", "GitHub"], experienciaMinimaMeses: 0, salario: 1400, modalidade: "Presencial", senioridade: "Estágio" });
+const estagio = new VagaEstagio({ id: 4, empresa: "Floripa Digital", cargo: "Estágio", requisitos: ["HTML", "CSS", "JavaScript", "Git", "GitHub"], experienciaMinimaMeses: 0, salario: 1400, modalidade: "Presencial", senioridade: "Estágio", cargaHorariaSemanal: 30});
 
-console.log(teste.classificar(["html"]));
+console.log(estagio.rotuloCargo());
 console.log(estagio.classificar(["html", "css", "javascript"]));
