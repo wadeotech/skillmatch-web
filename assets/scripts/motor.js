@@ -39,25 +39,39 @@ export class Vaga {
     return (resultado.encontradas.length / this.requisitos.length) * 100;
   }
 
+  // Percentual mínimo para a compatibilidade ser considerada Alta.
+  limiteAlta() {
+    return 80;
+  }
+
   // O método recebe as habilidades do candidato, usa calcularPercentual para obter a nota e classifica a compatibilidade em Alta, Média ou Baixa.
 
   classificar(habilidade) {
     const percentual = this.calcularPercentual(habilidade);
 
-    if (percentual >= 80) {
-        return "Alta"
+    if (percentual >= this.limiteAlta()) {
+        return "Alta";
     }
     else if (percentual >= 50) {
-        return "Média"
+        return "Média";
     }
     else {
-        return "Baixa"
+        return "Baixa";
     }
+  }
+}
+
+// Esta classe representa uma vaga de estágio. Ela herda de Vaga porque tem os mesmos dados, mas exige uma porcentagem menor de requisitos para dar compatibilidade Alta.
+
+export class VagaEstagio extends Vaga {
+  limiteAlta() {
+    return 60;
   }
 }
 
 const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front-End Júnior", requisitos: ["HTML", "CSS"], experienciaMinimaMeses: 0, salario: 2500, modalidade: "Presencial", senioridade: "Júnior" });
 
-console.log(teste.classificar(["html", "css"]));
+const estagio = new VagaEstagio({ id: 4, empresa: "Floripa Digital", cargo: "Estágio", requisitos: ["HTML", "CSS", "JavaScript", "Git", "GitHub"], experienciaMinimaMeses: 0, salario: 1400, modalidade: "Presencial", senioridade: "Estágio" });
+
 console.log(teste.classificar(["html"]));
-console.log(teste.classificar([]));
+console.log(estagio.classificar(["html", "css", "javascript"]));
