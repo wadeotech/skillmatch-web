@@ -57,7 +57,7 @@ export class Vaga {
     }
   }
 
-  //Não recebe parâmetros e retorna o nome do cargo (string) para exibição.
+  // Não recebe parâmetros e retorna o nome do cargo (string) para exibição.
   rotuloCargo() {
     return this.cargo;
   }
@@ -97,24 +97,13 @@ export function encontrarMelhorVaga(vagas, habilidades, experienciaMeses) {
       return atual;
     }
 
-        if (percentualAtual === percentualMelhor && atual.atendeExperiencia(experienciaMeses) && !melhor.atendeExperiencia(experienciaMeses)) {
+    if (percentualAtual === percentualMelhor && atual.atendeExperiencia(experienciaMeses) && !melhor.atendeExperiencia(experienciaMeses)) {
       return atual;
     }
 
     return melhor;
   }, null);
 }
-
-const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front-End Júnior", requisitos: ["HTML", "CSS"], experienciaMinimaMeses: 0, salario: 2500, modalidade: "Presencial", senioridade: "Júnior" });
-
-const estagio = new VagaEstagio({ id: 4, empresa: "Floripa Digital", cargo: "Estágio", requisitos: ["HTML", "CSS", "JavaScript", "Git", "GitHub"], experienciaMinimaMeses: 0, salario: 1400, modalidade: "Presencial", senioridade: "Estágio", cargaHorariaSemanal: 30});
-
-const exigente = new Vaga({ id: 9, empresa: "Teste", cargo: "Teste", requisitos: ["HTML"], experienciaMinimaMeses: 12, salario: 0, modalidade: "Remota", senioridade: "Júnior" });
-
-const melhorVaga = encontrarMelhorVaga(
-  [estagio, teste],
-  ["html", "css", "javascript"]
-);
 
 // Percorre a lista de vagas, compara as habilidades do candidato com a vaga e devolve a contagem de em quantas vagas cada habilidade falta.
 
@@ -164,7 +153,8 @@ export const filtrarVagas = (listaVagas, criterio) => {
   return listaVagas.filter(criterio);
 };
 
-// Cria um contador para registrar quantas análises o candidato realizou.
+// // Cria e devolve uma função que, a cada chamada, soma 1 ao total guardado dentro dela (closure) e devolve o novo valor.
+
 export const criarContadorDeAnalises = () => {
   let total = 0;
 
@@ -173,7 +163,3 @@ export const criarContadorDeAnalises = () => {
     return total;
   };
 };
-
-const contarAnalise = criarContadorDeAnalises();
-console.log(contarAnalise());
-console.log(contarAnalise());
