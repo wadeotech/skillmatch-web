@@ -116,4 +116,26 @@ const melhorVaga = encontrarMelhorVaga(
   ["html", "css", "javascript"]
 );
 
-console.log(encontrarMelhorVaga([exigente, teste], ["html", "css"], 3).empresa);
+// Percorre a lista de vagas, compara as habilidades do candidato com a vaga e devolve a contagem de em quantas vagas cada habilidade falta.
+
+export const contarFaltantes = (listaVagas, habilidades) => {
+  const contagem = {};
+
+  for (let i = 0; i < listaVagas.length; i++) {
+    const faltantes = listaVagas[i].compararHabilidades(habilidades).faltantes;
+
+    for (let j = 0; j < faltantes.length; j++) {
+      const habilidade = faltantes[j];
+
+      if (contagem[habilidade] === undefined) {
+        contagem[habilidade] = 1;
+      } else {
+        contagem[habilidade] = contagem[habilidade] + 1;
+      }
+    }
+  }
+
+  return contagem;
+};
+
+console.log(contarFaltantes([teste, estagio], ["html"]));
