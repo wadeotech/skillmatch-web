@@ -138,4 +138,24 @@ export const contarFaltantes = (listaVagas, habilidades) => {
   return contagem;
 };
 
-console.log(contarFaltantes([teste, estagio], ["html"]));
+// Recebe o objeto com a contagem de habilidades faltantes, percorre a lista e devolve a habilidade que falta em mais vagas como prioridade (ou null se não houver nenhuma).
+
+export const escolherPrioridade = (contagem) => {
+  const habilidades = Object.keys(contagem);
+
+  if (habilidades.length === 0) {
+    return null;
+  }
+
+  let prioritaria = habilidades[0];
+
+  for (let i = 1; i < habilidades.length; i++) {
+    if (contagem[habilidades[i]] > contagem[prioritaria]) {
+      prioritaria = habilidades[i];
+    }
+  }
+
+  return prioritaria;
+};
+
+console.log(escolherPrioridade(contarFaltantes([teste, estagio], ["html"])));
