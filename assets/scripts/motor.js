@@ -164,6 +164,16 @@ export const filtrarVagas = (listaVagas, criterio) => {
   return listaVagas.filter(criterio);
 };
 
+// Cria um contador para registrar quantas análises o candidato realizou.
+export const criarContadorDeAnalises = () => {
+  let total = 0;
 
+  return () => {
+    total += 1;
+    return total;
+  };
+};
 
-console.log(filtrarVagas([teste, estagio, exigente], vaga => vaga.modalidade === "Presencial").length);
+const contarAnalise = criarContadorDeAnalises();
+console.log(contarAnalise());
+console.log(contarAnalise());
