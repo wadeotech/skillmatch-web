@@ -7,7 +7,8 @@
     "experienciaMinimaMeses": 0,
     "salario": 2500,
     "modalidade": "Presencial",
-    "senioridade": "Júnior"
+    "senioridade": "Júnior",
+    "cargaHorariaSemanal": 48
   },
 
   {
@@ -18,7 +19,8 @@
     "experienciaMinimaMeses": 6,
     "salario": 3000,
     "modalidade": "100% Remota",
-    "senioridade": "Júnior"
+    "senioridade": "Júnior",
+    "cargaHorariaSemanal": 48
   },
 
   {
@@ -29,7 +31,8 @@
     "experienciaMinimaMeses": 12,
     "salario": 3500,
     "modalidade": "Híbrida",
-    "senioridade": "Júnior"
+    "senioridade": "Júnior",
+    "cargaHorariaSemanal": 48
   },
   
   {
@@ -40,7 +43,8 @@
     "experienciaMinimaMeses": 0,
     "salario": 1400,
     "modalidade": "Presencial",
-    "senioridade": "Estágio"
+    "senioridade": "Estágio",
+    "cargaHorariaSemanal": 36
   }
 
 ]

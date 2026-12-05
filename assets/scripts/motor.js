@@ -20,8 +20,10 @@ export class Vaga {
     const faltantes = [];
 
     this.requisitos.forEach(requisito => {
-      const achou = habilidades.find(habilidade => habilidade.toLowerCase() === requisito.toLowerCase());
-
+      const achou = habilidades.find(
+        habilidade => habilidade.trim().toLowerCase() === requisito.trim().toLowerCase()
+      );
+    
       if (achou) {
         encontradas.push(requisito);
       } else {
@@ -41,8 +43,8 @@ export class Vaga {
 
   // O método recebe as habilidades do candidato, usa calcularPercentual para obter a nota e classifica a compatibilidade em Alta, Média ou Baixa.
 
-  classificar(habilidade) {
-    const percentual = this.calcularPercentual(habilidade);
+  classificar(habilidades) {
+    const percentual = this.calcularPercentual(habilidades);
 
     if (percentual >= 80) {
         return "Alta";
@@ -55,8 +57,14 @@ export class Vaga {
     }
   }
 
+  //Não recebe parâmetros e retorna o nome do cargo (string) para exibição.
   rotuloCargo() {
     return this.cargo;
+  }
+
+  // O método recebe o tempo de experiência do candidato e verifica se atende os requisitos da vaga.
+  atendeExperiencia(experienciaMeses) {
+    return experienciaMeses >= this.experienciaMinimaMeses;
   }
 }
 
@@ -73,10 +81,6 @@ export class VagaEstagio extends Vaga {
     return `${super.rotuloCargo()} · ${this.cargaHorariaSemanal} h/semana`;
   }
 }
-
-const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front-End Júnior", requisitos: ["HTML", "CSS"], experienciaMinimaMeses: 0, salario: 2500, modalidade: "Presencial", senioridade: "Júnior" });
-
-const estagio = new VagaEstagio({ id: 4, empresa: "Floripa Digital", cargo: "Estágio", requisitos: ["HTML", "CSS", "JavaScript", "Git", "GitHub"], experienciaMinimaMeses: 0, salario: 1400, modalidade: "Presencial", senioridade: "Estágio", cargaHorariaSemanal: 30});
 
 // Escolhe a vaga com maior compatibilidade. Em caso de empate, mantém a primeira.
 export function encontrarMelhorVaga(vagas, habilidades) {
@@ -96,7 +100,16 @@ export function encontrarMelhorVaga(vagas, habilidades) {
   }, null);
 }
 
+const teste = new Vaga({ id: 1, empresa: "SENAI SC", cargo: "Desenvolvedor Front-End Júnior", requisitos: ["HTML", "CSS"], experienciaMinimaMeses: 0, salario: 2500, modalidade: "Presencial", senioridade: "Júnior" });
+
+const estagio = new VagaEstagio({ id: 4, empresa: "Floripa Digital", cargo: "Estágio", requisitos: ["HTML", "CSS", "JavaScript", "Git", "GitHub"], experienciaMinimaMeses: 0, salario: 1400, modalidade: "Presencial", senioridade: "Estágio", cargaHorariaSemanal: 30});
+
+const exigente = new Vaga({ id: 9, empresa: "Teste", cargo: "Teste", requisitos: ["HTML"], experienciaMinimaMeses: 12, salario: 0, modalidade: "Remota", senioridade: "Júnior" });
+
 const melhorVaga = encontrarMelhorVaga(
   [estagio, teste],
   ["html", "css", "javascript"]
 );
+
+console.log(teste.atendeExperiencia(3));
+console.log(exigente.atendeExperiencia(3));
