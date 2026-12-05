@@ -158,4 +158,12 @@ export const escolherPrioridade = (contagem) => {
   return prioritaria;
 };
 
-console.log(escolherPrioridade(contarFaltantes([teste, estagio], ["html"])));
+// Recebe uma lista de vagas e uma função de critério (regra de filtro), e devolve uma nova lista apenas com as vagas que atendem a esse critério.
+
+export const filtrarVagas = (listaVagas, criterio) => {
+  return listaVagas.filter(criterio);
+};
+
+
+
+console.log(filtrarVagas([teste, estagio, exigente], vaga => vaga.modalidade === "Presencial").length);
