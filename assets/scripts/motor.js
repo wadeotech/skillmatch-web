@@ -82,8 +82,9 @@ export class VagaEstagio extends Vaga {
   }
 }
 
-// Escolhe a vaga com maior compatibilidade. Em caso de empate, mantém a primeira.
-export function encontrarMelhorVaga(vagas, habilidades) {
+// Escolhe a vaga com maior compatibilidade. Em caso de empate, prioriza a vaga que atende à experiência do candidato (ou mantém a primeira se ambas atenderem ou não).
+
+export function encontrarMelhorVaga(vagas, habilidades, experienciaMeses) {
   return vagas.reduce((melhor, atual) => {
     if (melhor === null) {
       return atual;
@@ -93,6 +94,10 @@ export function encontrarMelhorVaga(vagas, habilidades) {
     const percentualMelhor = melhor.calcularPercentual(habilidades);
 
     if (percentualAtual > percentualMelhor) {
+      return atual;
+    }
+
+        if (percentualAtual === percentualMelhor && atual.atendeExperiencia(experienciaMeses) && !melhor.atendeExperiencia(experienciaMeses)) {
       return atual;
     }
 
@@ -111,5 +116,4 @@ const melhorVaga = encontrarMelhorVaga(
   ["html", "css", "javascript"]
 );
 
-console.log(teste.atendeExperiencia(3));
-console.log(exigente.atendeExperiencia(3));
+console.log(encontrarMelhorVaga([exigente, teste], ["html", "css"], 3).empresa);
