@@ -12,4 +12,24 @@ export const carregarVagas = async () => {
   } catch (erro) {
     throw new Error("Não foi possível carregar as vagas. Tente novamente mais tarde.");
   }
+}
+
+const CHAVE_PERFIL = "skillmatch-perfil";
+
+// Recebe os dados do perfil do usuário, transforma tudo em texto e guarda no navegador usando a etiqueta "skillmatch-perfil".
+
+export const salvarPerfil = (perfil) => {
+  localStorage.setItem(CHAVE_PERFIL, JSON.stringify(perfil));
+};
+
+// Procura o perfil salvo no navegador e devolve os dados organizados para o sistema usar (ou devolve null se não encontrar nada salvo).
+
+export const lerPerfil = () => {
+  const texto = localStorage.getItem(CHAVE_PERFIL);
+
+  if (texto === null) {
+    return null;
+  }
+
+  return JSON.parse(texto);
 };
