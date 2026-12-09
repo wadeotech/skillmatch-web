@@ -1,5 +1,3 @@
-// Motor do SkillMatch: regras de compatibilidade
-
 // Representa o molde de uma vaga e guarda os dados dela.
 export class Vaga {
   constructor(dados) {

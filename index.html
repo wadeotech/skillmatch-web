@@ -1,1 +1,65 @@
-<!-- Página principal -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch Web - Compatibilidade entre candidato e vagas</title>
+  <meta name="description" content="Avalia, em percentagem, a compatibilidade do candidato em relação às vagas existentes, considerando habilidades técnicas e tempo de experiência.">
+  <link rel="stylesheet" href="./assets/styles/index.style.css">
+</head>
+<body>
+
+  <header>
+    <h1>SkillMatch Web</h1>
+    <p>Compare suas habilidades com os requisitos das vagas.</p>
+
+    <nav aria-label="Navegação principal">
+      <a href="#perfil">Meu perfil</a>
+      <a href="#resultados">Resultados</a>
+    </nav>
+  </header>
+
+  <main> 
+    <section id="perfil"> 
+      <h2>Meu perfil</h2>
+
+      <form id="form-perfil">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" required>
+
+        <div>
+          <label for="area">Área de interesse</label>
+          <input id="area" name="area" type="text" required>
+        </div>
+
+        <div>
+          <label for="habilidades">Habilidades</label>
+          <p id="ajuda-habilidades">Separe as habilidades por vírgulas.</p>
+          <textarea 
+            id="habilidades" name="habilidades" rows="3"    aria-describedby="ajuda-habilidades" required
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="experiencia">Experiência em meses</label>
+          <input 
+            id="experiencia" name="experienciaMeses" type="number" min="0" step="1"  required>
+        </div>
+
+        <button type="submit">Analisar compatibilidade</button>
+      </form>
+    </section>
+
+    <section id="resultados">
+      <h2>Resultados</h2>
+      <p>Preencha seu perfil para analisar as vagas.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>SkillMatch Web · Projeto avaliativo do Módulo 1</p>
+  </footer>
+
+  <script type="module" src="./assets/scripts/main.js"></script>
+</body>
+</html>
