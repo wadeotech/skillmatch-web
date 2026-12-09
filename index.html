@@ -22,6 +22,32 @@
   <main> 
     <section id="perfil"> 
       <h2>Meu perfil</h2>
+
+      <form id="form-perfil">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" required>
+
+        <div>
+          <label for="area">Área de interesse</label>
+          <input id="area" name="area" type="text" required>
+        </div>
+
+        <div>
+          <label for="habilidades">Habilidades</label>
+          <p id="ajuda-habilidades">Separe as habilidades por vírgulas.</p>
+          <textarea 
+            id="habilidades" name="habilidades" rows="3"    aria-describedby="ajuda-habilidades" required
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="experiencia">Experiência em meses</label>
+          <input 
+            id="experiencia" name="experienciaMeses" type="number" min="0" step="1"  required>
+        </div>
+
+        <button type="submit">Analisar compatibilidade</button>
+      </form>
     </section>
 
     <section id="resultados">
