@@ -14,20 +14,38 @@ const perfil = {
   nome: document.querySelector("#nome").value.trim(),
   area: document.querySelector("#area").value.trim(),
   habilidades: habilidades,
-  experienciaMeses: Number(document.querySelector("#experiencia").value)
+  experienciaMeses: document.querySelector("#experiencia").valueAsNumber
 };
+formulario.querySelectorAll('[aria-invalid="true"]').forEach((campo) => {
+  campo.removeAttribute("aria-invalid");
+});
+erroPerfil.textContent = "";
 
-if (
-    nome === "" ||
-    area === "" ||
-    habilidades.length === 0 ||
-    experienciaTexto === "" ||
-    Number(experienciaTexto) < 0
-  ) {
-    erroPerfil.textContent = "Por favor, preencha todos os campos corretamente.";
-    return;
-  }
+let campoInvalido;
+let mensagem;
 
-  // Limpa a mensagem de erro caso estivesse visível antes
-  erroPerfil.textContent = "";
+if (perfil.nome === "") {
+  campoInvalido = document.querySelector("#nome");
+  mensagem = "Informe seu nome.";
+} else if (perfil.area === "") {
+  campoInvalido = document.querySelector("#area");
+  mensagem = "Informe sua área de interesse.";
+} else if (perfil.habilidades.length === 0) {
+  campoInvalido = document.querySelector("#habilidades");
+  mensagem = "Informe pelo menos uma habilidade.";
+} else if (
+  !Number.isInteger(perfil.experienciaMeses) ||
+  perfil.experienciaMeses < 0
+) {
+  campoInvalido = document.querySelector("#experiencia");
+  mensagem = "Informe a experiência em meses inteiros, a partir de zero.";
+}
+
+if (campoInvalido) {
+  campoInvalido.setAttribute("aria-invalid", "true");
+  erroPerfil.textContent = mensagem;
+  campoInvalido.focus();
+  return;
+}
+
 });
