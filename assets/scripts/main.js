@@ -1,7 +1,9 @@
+import { carregarVagas } from "./dados.js";
+
 const formulario = document.querySelector("#form-perfil");
 const erroPerfil = document.querySelector("#erro-perfil");
 
-formulario.addEventListener("submit", (evento) => {
+formulario.addEventListener("submit", async (evento) => {
   // Evita que a página recarregue ao enviar o formulário.
   evento.preventDefault();
 
@@ -47,5 +49,21 @@ formulario.addEventListener("submit", (evento) => {
     erroPerfil.textContent = mensagem;
     campoInvalido.focus();
     return;
+  }
+
+  const statusVagas = document.querySelector("#status-vagas");
+  statusVagas.textContent = "Carregando vagas…";
+
+  try {
+    const vagas = await carregarVagas();
+
+    if (vagas.length === 0) {
+      statusVagas.textContent = "Nenhuma vaga encontrada.";
+      return;
+    }
+
+    statusVagas.textContent = `${vagas.length} vagas carregadas.`;
+  } catch (erro) {
+    statusVagas.textContent = erro.message;
   }
 });
