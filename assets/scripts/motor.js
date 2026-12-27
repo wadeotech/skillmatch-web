@@ -151,7 +151,7 @@ export const filtrarVagas = (listaVagas, criterio) => {
   return listaVagas.filter(criterio);
 };
 
-// // Cria e devolve uma função que, a cada chamada, soma 1 ao total guardado dentro dela (closure) e devolve o novo valor.
+// Cria e devolve uma função que, a cada chamada, soma 1 ao total guardado dentro dela (closure) e devolve o novo valor.
 
 export const criarContadorDeAnalises = () => {
   let total = 0;

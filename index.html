@@ -22,12 +22,14 @@
   </header>
 
   <main> 
-    <section id="perfil"> 
-      <h2>Meu perfil</h2>
+    <section id="perfil" aria-labelledby="titulo-perfil"> 
+      <h2 id="titulo-perfil">Meu perfil</h2>
 
-      <form id="form-perfil" novalidate>
-        <label for="nome">Nome</label>
-        <input id="nome" name="nome" type="text" required>
+        <div>
+          <form id="form-perfil" novalidate>
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" required>
+        </div>
 
         <div>
           <label for="area">Área de interesse</label>
@@ -54,10 +56,13 @@
       </form>
     </section>
 
-    <section id="resultados">
-      <h2>Resultados</h2>
-      <p>Preencha seu perfil para analisar as vagas.</p>
+    <section id="resultados" aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Resultados</h2>
+      <p id="status-vagas" role="status">Preencha seu perfil para analisar as vagas.</p>
+      <div id="resumo-analise"></div>
+      <div id="lista-vagas"></div>
     </section>
+    
   </main>
 
   <footer>
