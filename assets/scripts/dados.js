@@ -12,7 +12,7 @@ export const carregarVagas = async () => {
   } catch (erro) {
     throw new Error("Não foi possível carregar as vagas. Tente novamente mais tarde.");
   }
-}
+};
 
 const CHAVE_PERFIL = "skillmatch-perfil";
 
@@ -31,5 +31,9 @@ export const lerPerfil = () => {
     return null;
   }
 
-  return JSON.parse(texto);
+  try {
+    return JSON.parse(texto);
+  } catch (erro) {
+    return null;
+  }
 };
