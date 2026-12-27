@@ -1,3 +1,8 @@
+import {criarLista} from "./ui.js";
+
+//document.querySelector("#lista-vaga").appendChild(criarlista(["HTML", "CSS"]));
+
+
 const formulario = document.querySelector("#form-perfil");
 const erroPerfil = document.querySelector("#erro-perfil");
 
